@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - SentioBot</title>
+    <link rel="stylesheet" href="/css/design-system.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="/" class="nav-logo">SentioBot</a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/chat" class="nav-link">Analysis</a>
+                <a href="/dashboard" class="nav-link active">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <div class="container">
+            <div class="dashboard-header fade-in">
+                <h1 class="gradient-text">Analytics Dashboard</h1>
+                <p class="text-muted">Sentiment analysis insights and visualizations</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card glass-card fade-in">
+                    <div class="stat-label">Total Analyses</div>
+                    <div class="stat-value" id="totalAnalyses">0</div>
+                    <div class="stat-change positive">Active</div>
+                </div>
+                
+                <div class="stat-card glass-card fade-in">
+                    <div class="stat-label">Avg. Confidence</div>
+                    <div class="stat-value" id="avgConfidence">0%</div>
+                    <div class="stat-change positive">High accuracy</div>
+                </div>
+                
+                <div class="stat-card glass-card fade-in">
+                    <div class="stat-label">Positive Sentiment</div>
+                    <div class="stat-value" id="positivePercent">0%</div>
+                    <div class="stat-change positive">Trending</div>
+                </div>
+                
+                <div class="stat-card glass-card fade-in">
+                    <div class="stat-label">Aspects Analyzed</div>
+                    <div class="stat-value" id="aspectsCount">0</div>
+                    <div class="stat-change">Tracked</div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <!-- Sentiment Distribution -->
+                <div class="chart-card glass-card fade-in">
+                    <h3>Sentiment Distribution</h3>
+                    <canvas id="sentimentChart"></canvas>
+                </div>
+
+                <!-- Aspect-wise Sentiment -->
+                <div class="chart-card glass-card fade-in">
+                    <h3>Aspect-wise Sentiment</h3>
+                    <canvas id="aspectChart"></canvas>
+                </div>
+
+                <!-- Confidence Distribution -->
+                <div class="chart-card glass-card fade-in">
+                    <h3>Model Confidence</h3>
+                    <canvas id="confidenceChart"></canvas>
+                </div>
+
+                <!-- Word Cloud Placeholder -->
+                <div class="chart-card glass-card fade-in">
+                    <h3>Top Opinion Words</h3>
+                    <div class="word-cloud" id="wordCloud">
+                        <!-- Words will be dynamically added -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Analysis -->
+            <div class="recent-section fade-in">
+                <h2>Recent Analysis</h2>
+                <div class="recent-list" id="recentList">
+                    <!-- Recent analyses will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

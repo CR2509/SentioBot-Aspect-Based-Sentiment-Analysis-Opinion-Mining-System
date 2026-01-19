@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentioBot - AI-Powered Opinion Mining</title>
+    <link rel="stylesheet" href="/css/design-system.css">
+    <link rel="stylesheet" href="/css/chatbot.css">
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="/" class="nav-logo">SentioBot</a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/chat" class="nav-link active">Analysis</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chat Container -->
+    <div class="chat-page-container">
+        <div class="chat-wrapper glass-card">
+            <div class="chat-header-section">
+                <h2 class="gradient-text">Opinion Analysis</h2>
+            </div>
+            
+            <div class="chat-container" id="chatContainer">
+                <!-- Messages will be dynamically added here -->
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper glass-card">
+                    <textarea 
+                        id="messageInput" 
+                        class="input-field"
+                        placeholder="Type a product review to analyze..."
+                        rows="1"
+                    ></textarea>
+                    <button class="send-button btn-primary" id="sendButton" title="Send message">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/chatbot.js"></script>
+</body>
+</html>
