@@ -20,8 +20,6 @@ pip install -r requirements.txt
 
 ### 2. Set Groq API Key
 
-Get your free API key from: https://console.groq.com
-
 **Windows:**
 ```bash
 set GROQ_API_KEY=your_api_key_here
@@ -32,15 +30,19 @@ set GROQ_API_KEY=your_api_key_here
 export GROQ_API_KEY=your_api_key_here
 ```
 
-**Note:** Replace `your_api_key_here` with your actual Groq API key from https://console.groq.com
+Or use the provided batch file (Windows):
+```bash
+start.bat
+```
 
 ### 3. Train Model (First Time)
 
 ```bash
-python main.py
+python train_model.py
 ```
 
 This will train the BERT sentiment model and save it to `models/bert_sentiment_model/`.
+**Note**: Training takes 30-60 minutes depending on dataset size.
 
 ### 4. Start Server
 
@@ -111,6 +113,25 @@ nlp-chir/
 - Python 3.8+
 - See `requirements.txt` for full list
 
+## Fast Training Mode
+
+For quick testing, use the fast training script:
+```bash
+python train_model_fast.py
+```
+
+This trains a smaller model in 5-10 minutes (vs 30-60 minutes for full training).
+
 ## License
 
 This project is developed for academic/research purposes.
+
+## GitHub
+
+This project is GitHub-ready. Key files excluded from version control:
+- Model files (`models/bert_sentiment_model/`, `*.pkl`)
+- Data files (`*.csv`)
+- Python cache (`__pycache__/`, `*.pyc`)
+- Environment files (`.env`)
+
+See `.gitignore` for complete list.

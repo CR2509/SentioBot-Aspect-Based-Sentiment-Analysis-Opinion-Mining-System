@@ -1,28 +1,24 @@
 """
 Start FastAPI Server with Groq Integration
 ===========================================
-Sets environment variable and starts the API server.
+Starts the API server. Set GROQ_API_KEY environment variable before running.
 """
 
 import os
 import sys
-import subprocess
 from pathlib import Path
 
 def main():
-    """Start server with Groq API key."""
+    """Start server. Requires GROQ_API_KEY in environment."""
     print("="*70)
     print("SentioBot Server")
     print("="*70)
     print()
     
-    # Get API key from environment variable
-    api_key = os.getenv("GROQ_API_KEY")
-    if api_key:
-        print("✅ Groq API configured from environment variable")
+    if os.getenv("GROQ_API_KEY"):
+        print("✅ Groq API key found")
     else:
-        print("⚠️  GROQ_API_KEY not set. Chat functionality will be limited.")
-        print("   Set it with: export GROQ_API_KEY=your_key_here")
+        print("⚠️  GROQ_API_KEY not set — chat will not work until you set it")
     print()
     print("Starting server...")
     print("📍 Frontend: http://localhost:8000")

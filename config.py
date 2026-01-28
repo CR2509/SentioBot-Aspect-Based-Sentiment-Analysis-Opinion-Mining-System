@@ -32,7 +32,8 @@ def get_groq_api_key() -> str:
     Raises:
         ValueError: If API key is not set
     """
-    api_key = GROQ_API_KEY
+    # Check environment variable first (may be set at runtime)
+    api_key = os.getenv("GROQ_API_KEY") or GROQ_API_KEY
     if not api_key:
         raise ValueError(
             "GROQ_API_KEY environment variable is not set. "

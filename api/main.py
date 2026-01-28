@@ -4,14 +4,15 @@ FastAPI Backend for Opinion Mining Chatbot
 Production-ready API with model integration, frontend serving, and Groq LLM integration.
 """
 
+import sys
+import os
+
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from typing import List, Dict, Optional, Any
-import sys
-import os
 import time
 import traceback
 from datetime import datetime
@@ -26,7 +27,7 @@ from aspect_mining.chatbot_integration import ChatbotOpinionMiner
 
 # Import Groq client
 from services.groq_client import get_groq_client, GroqClient
-from config import validate_config, GROQ_API_KEY
+from config import validate_config
 import logging
 
 # Configure logging
@@ -146,7 +147,7 @@ async def startup_event():
     print("Initializing SentioBot Services...")
     print("="*70)
     
-    # Initialize Groq client
+    # Initialize Groq client (requires GROQ_API_KEY environment variable)
     try:
         groq_client = get_groq_client()
         groq_available = True
@@ -166,7 +167,7 @@ async def startup_event():
         if not model_path.exists():
             print(f"⚠️  Model not found at {model_path}")
             print("   Sentiment analysis will not work until model is trained.")
-            print("   Train the model with: python main.py")
+            print("   Train the model with: python train_model.py")
             model_load_error = "Model not found. Train with: python main.py"
             model_loaded = False
         else:
